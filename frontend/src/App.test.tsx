@@ -14,9 +14,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Рестарт' })).toBeInTheDocument();
     expect(screen.getByText(/Начните путь к списанию долгов/)).toBeInTheDocument();
     expect(screen.getByText(/Долги растут, звонят банки/)).toBeInTheDocument();
-    expect(screen.getByRole('button', {
-      name: 'Проверить, подходит ли мне самостоятельное банкротство',
-    })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Пройти проверку' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Войти' })).toHaveAttribute('href', '/auth?mode=login');
   });
 
@@ -55,7 +53,7 @@ describe('App', () => {
 
     expect(screen.getByRole('heading', { name: 'Честно о главном' })).toBeInTheDocument();
     expect(screen.getByText(/Решение о списании долгов принимает только суд/)).toBeInTheDocument();
-    expect(screen.getByText(/это вы делаете сами/)).toBeInTheDocument();
+    expect(screen.getByText(/Документы в суд вы подаёте сами/)).toBeInTheDocument();
     expect(screen.queryByText(/человек прошли/)).not.toBeInTheDocument();
   });
 });

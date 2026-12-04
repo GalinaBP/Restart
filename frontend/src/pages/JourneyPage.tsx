@@ -121,13 +121,12 @@ export default function JourneyPage() {
       <main className="check">
         <h1 className="check-question">Начнём ваше дело</h1>
         <p className="check-hint">
-          Мы соберём всё по шагам: немного о вас, долги, доходы. Каждый шаг — один экран.
-          Всё сохраняется сразу, бросить и вернуться можно в любой момент.
+          Несколько коротких шагов: о вас, долгах и доходах. Ответы сохраняются сразу — можно
+          прерваться и вернуться в любой момент.
         </p>
         <p className="section-caution" role="note">
-          Ваши ответы остаются на этом устройстве и никуда не отправляются. Обратная сторона:
-          если очистить данные сайта или пересесть за другой компьютер, дело придётся начинать
-          заново. Поэтому по ходу дела сохраняйте копию в файл — мы будем напоминать.
+          Ответы хранятся только на этом устройстве. Если очистить данные сайта или сменить
+          компьютер, дело пропадёт. Поэтому сохраняйте копию в файл — мы напомним.
         </p>
         <button type="button" className="landing-cta" onClick={() => void start()}>
           Поехали
@@ -168,7 +167,7 @@ export default function JourneyPage() {
           <span className="journey-status-text">
             {allFilled
               ? 'Все шаги заполнены. Пора собирать документы.'
-              : 'Мы будем идти по порядку. Ответы сохраняются автоматически.'}
+              : 'Ответы сохраняются автоматически.'}
           </span>
         </p>
         <div
@@ -197,21 +196,9 @@ export default function JourneyPage() {
       )}
 
       <section className="journey-part">
-        <h2 className="journey-part-title">Сначала — несколько вопросов</h2>
-        <p className="check-hint">
-          Расскажите о себе, доходах и долгах. Мы используем ваши ответы, чтобы подготовить
-          документы и показать, что делать дальше.
-        </p>
-        <Link to="/journey/all" className="journey-part-link">
-          {allFilled ? 'Проверить ответы →' : 'Заполнить →'}
-        </Link>
-      </section>
-
-      <section className="journey-part">
         <h2 className="journey-part-title">Что подготовит «Рестарт»</h2>
         <p className="check-hint">
-          Вам не придётся составлять заявление и списки самостоятельно. Мы соберём их из
-          ваших ответов.
+          Заявление и списки для суда мы составим из ваших ответов.
         </p>
         <Link to="/documents" className="journey-part-link">Посмотреть документы →</Link>
       </section>
@@ -219,20 +206,16 @@ export default function JourneyPage() {
       <section className="journey-part">
         <h2 className="journey-part-title">Какие документы нужно собрать</h2>
         <p className="check-hint">
-          Часть документов уже есть у вас, а некоторые можно получить онлайн. Скачивайте их в PDF,
-          если сервис даёт выбрать формат; если PDF недоступен — сохраните как JPG или PNG.
-        </p>
-        <p className="check-hint">
-          Перед загрузкой проверьте, что документ читается целиком, все страницы на месте, а текст
-          и реквизиты не обрезаны.
+          Лучше в PDF, если нельзя — в JPG или PNG. Проверьте, что все страницы на месте и текст
+          читается целиком.
         </p>
         <DocumentGuideList guides={CASE_DOCUMENTS} />
 
         <div className="journey-work-choice">
           {papers === null ? (
             <p className="check-hint">
-              Ответьте в шаге «Работа», есть ли у вас работа и другие доходы, — и мы допишем сюда
-              бумаги именно для вашего случая.
+              Ответьте в шаге «Работа» про работу и доходы — и здесь появятся бумаги для вашего
+              случая.
             </p>
           ) : (
             <DocumentGuideList guides={papers} />
