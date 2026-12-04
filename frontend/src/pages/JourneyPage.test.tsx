@@ -32,7 +32,7 @@ describe('JourneyPage', () => {
 
     await userEvent.setup().click(screen.getByRole('button', { name: 'Поехали' }));
 
-    expect(await screen.findByText('Сначала — несколько вопросов')).toBeInTheDocument();
+    expect(await screen.findByRole('progressbar')).toBeInTheDocument();
     expect(await storedCase()).toMatchObject({ status: 'DRAFT', sections: {} });
   });
 
